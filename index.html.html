@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Site Smith | Websites forged by hand</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf2;--card:#fff;--ink:#16213a;--mute:#4f5b73;--ember:#c43e0c;--gold:#ffb52e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121a2c;--card:#1c2740;--ink:#eef1f7;--mute:#aeb8cd;--ember:#ff7a3d;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.08}
+h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:12px}
+p{color:var(--mute);max-width:60ch}
+header,main,footer{max-width:1100px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:1.5rem;color:var(--ink);text-decoration:none}
+nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-bottom:3px solid transparent;display:inline-block}
+nav a[aria-current]{border-color:var(--ember)}
+section{display:none;min-height:70vh;padding:30px 0}
+section.on{display:block}
+.btn{display:inline-block;background:var(--ember);color:var(--bg);border:0;border-radius:6px;padding:13px 24px;font:600 1rem Figtree,sans-serif;cursor:pointer;text-decoration:none;margin-top:18px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px;align-items:center}
+.forge{position:relative;background:#16213a;border-radius:200px 200px 12px 12px;padding:40px 20px 20px;text-align:center;overflow:hidden}
+.forge svg{width:100%;max-width:380px;cursor:pointer}
+.forge p{color:#dbe2f0;margin:auto}
+.piece{opacity:0;transform:translateY(-20px);transition:.35s}
+.piece.show{opacity:1;transform:none}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);pointer-events:none;animation:fly .7s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.hammer{transform-origin:300px 130px;transition:transform .12s}
+.hit .hammer{transform:rotate(-28deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.pick{background:var(--card);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:22px;text-align:left;font:inherit;cursor:pointer}
+.pick h3{font-size:1.4rem;margin-bottom:6px}
+.pick span{color:var(--mute);display:block}
+.pick[aria-pressed=true]{border-color:var(--ember);box-shadow:0 6px 0 var(--ember)}
+.tabs button{background:var(--card);color:var(--ink);border:2px solid var(--mute);border-radius:30px;padding:8px 18px;margin:14px 8px 0 0;cursor:pointer;font:inherit}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mock{--a:#8a3b12;--b:#fff3df;margin-top:24px;background:var(--b);color:#1c1c1c;border-radius:12px;border:10px solid #16213a;padding:28px}
+.mock h3{font-size:2rem;color:var(--a)}
+.mock i{display:inline-block;background:var(--a);color:#fff;font-style:normal;padding:8px 18px;border-radius:30px;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.tiles div{height:90px;background:var(--a);border-radius:8px;opacity:.85}
+.tiles div:nth-child(2){opacity:.55}.tiles div:nth-child(3){opacity:.3}
+form,.info{background:var(--card);padding:24px;border-radius:12px}
+label{display:block;font-weight:600;margin-bottom:12px}
+input,textarea{width:100%;padding:11px;margin-top:4px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.info a{color:var(--ember)}
+footer{border-top:1px solid var(--mute);color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">⚒ The Site Smith</a>
+  <nav>
+    <a href="#home">Home</a><a href="#services">Services</a><a href="#work">Designs</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section id="home">
+  <div class="two">
+    <div>
+      <h1>Websites, forged to fit your business</h1>
+      <p style="margin-top:18px">The Site Smith shapes fast, good-looking websites that help visitors understand what you do and get in touch.</p>
+      <a class="btn" href="#services">Plan your website</a>
+    </div>
+    <div class="forge" id="forge">
+      <svg id="anvil" viewBox="0 0 400 320" role="button" tabindex="0" aria-label="Strike the anvil to build a website">
+        <g fill="#fff">
+          <rect class="piece" x="80" y="10" width="200" height="24" rx="4" fill="#ff7a3d"/>
+          <rect class="piece" x="80" y="42" width="200" height="56" rx="4"/>
+          <path class="piece" d="M80 106h62v40H80zM149 106h62v40h-62zM218 106h62v40h-62z" fill="#ffb52e"/>
+        </g>
+        <path d="M60 190h260v30c-40 4-70 20-75 45h30v35H115v-35h30c-5-25-30-40-55-40C55 225 30 210 20 190z" fill="#8d9bb8"/>
+        <path d="M60 190h260v10H45z" fill="#c9d3e8"/>
+        <g class="hammer"><path d="M235 120l100 30-5 16-100-30z" fill="#b8763e"/><rect x="200" y="100" width="42" height="68" rx="6" fill="#dfe5f2" transform="rotate(16 221 134)"/></g>
+      </svg>
+      <p id="status" aria-live="polite">Tap the anvil and forge a website.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <h2>What shall we make?</h2>
+  <p>Pick everything you need. Your choices are carried into your enquiry.</p>
+  <div class="grid">
+    <button class="pick" aria-pressed="false" data-s="Business website"><h3>🏛 Business website</h3><span>Present your company, services and contact details clearly.</span></button>
+    <button class="pick" aria-pressed="false" data-s="Online store"><h3>🛒 Online store</h3><span>Show products and let customers order online.</span></button>
+    <button class="pick" aria-pressed="false" data-s="Portfolio"><h3>🎨 Portfolio</h3><span>Put your best work front and centre.</span></button>
+    <button class="pick" aria-pressed="false" data-s="Landing page"><h3>🚀 Landing page</h3><span>One focused page for a launch, offer or event.</span></button>
+    <button class="pick" aria-pressed="false" data-s="Redesign"><h3>🔧 Redesign</h3><span>Reshape an old site so it works well on phones.</span></button>
+    <button class="pick" aria-pressed="false" data-s="Care and updates"><h3>🛡 Care and updates</h3><span>Keep content fresh and things running smoothly.</span></button>
+  </div>
+  <a class="btn" href="#contact">Send these choices</a>
+</section>
+
+<section id="work">
+  <h2>Try a style on</h2>
+  <p>These are sample concepts. Choose one to see how the mood changes.</p>
+  <div class="tabs">
+    <button aria-pressed="true" data-a="#8a3b12" data-b="#fff3df" data-t="Corner Crumb Bakery" data-d="Warm and homely, made to get orders in." data-c="Order a cake">Bakery</button>
+    <button aria-pressed="false" data-a="#0b6b57" data-b="#e6f7f1" data-t="Stillwater Yoga" data-d="Calm and open, with classes easy to find." data-c="Book a class">Studio</button>
+    <button aria-pressed="false" data-a="#3422a8" data-b="#eeecff" data-t="Brightline Tutors" data-d="Clear and confident, built for enquiries." data-c="Ask about lessons">Tutoring</button>
+  </div>
+  <div class="mock">
+    <h3 id="mt">Corner Crumb Bakery</h3>
+    <div id="md">Warm and homely, made to get orders in.</div>
+    <i id="mc">Order a cake</i>
+    <div class="tiles"><div></div><div></div><div></div></div>
+  </div>
+  <a class="btn" href="#contact">Ask for your own design</a>
+</section>
+
+<section id="contact">
+  <h2>Let’s build yours</h2>
+  <div class="two" style="align-items:start">
+    <form id="form">
+      <label>Your name<input id="n" required></label>
+      <label>Your email<input id="e" type="email" required></label>
+      <label>About your project<textarea id="m" rows="5" required></textarea></label>
+      <button class="btn">Open email draft</button>
+    </form>
+    <div class="info">
+      <h3>Contact details</h3>
+      <p>📞 <a href="tel:+919035098560">+91 90350 98560</a></p>
+      <p>✉️ <a href="mailto:skandap1250@gmail.com">skandap1250@gmail.com</a></p>
+      <p>💬 <a href="https://wa.me/919035098560">Message on WhatsApp</a></p>
+      <p>📍 Hassan and Bangalore, India</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>© <span id="yr"></span> The Site Smith</footer>
+
+<script>
+const EMAIL = "skandap1250@gmail.com";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+function route(){
+  const id = ["home","services","work","contact"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  $$("section").forEach(s => s.classList.toggle("on", s.id === id));
+  $$("nav a").forEach(a => a.hash === "#"+id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  scrollTo(0,0);
+}
+addEventListener("hashchange", route); route();
+
+let n = 0;
+function strike(){
+  const f = $("#forge"), parts = $$(".piece");
+  if(n === parts.length){ parts.forEach(p => p.classList.remove("show")); n = 0; }
+  else parts[n++].classList.add("show");
+  f.classList.add("hit"); setTimeout(() => f.classList.remove("hit"), 140);
+  for(let i=0;i<16;i++){
+    const s = document.createElement("i"); s.className = "spark";
+    s.style.cssText = `left:50%;top:60%;--x:${Math.random()*260-130}px;--y:${-Math.random()*150}px`;
+    f.appendChild(s); setTimeout(() => s.remove(), 700);
+  }
+  $("#status").textContent = n === 0 ? "Fresh iron. Tap to start again." : n < parts.length ? "Keep striking!" : "Your website is forged. Tap to reset.";
+}
+$("#anvil").onclick = strike;
+$("#anvil").onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); strike(); } };
+
+$$(".pick").forEach(b => b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"));
+
+$$(".tabs button").forEach(b => b.onclick = () => {
+  $$(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const d = b.dataset;
+  $(".mock").style.setProperty("--a", d.a); $(".mock").style.setProperty("--b", d.b);
+  $("#mt").textContent = d.t; $("#md").textContent = d.d; $("#mc").textContent = d.c;
+});
+
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const picks = $$(".pick[aria-pressed=true]").map(b => b.dataset.s).join(", ") || "Not chosen yet";
+  const body = `Name: ${$("#n").value}\nEmail: ${$("#e").value}\nInterested in: ${picks}\n\n${$("#m").value}`;
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(body)}`;
+};
+$("#yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
